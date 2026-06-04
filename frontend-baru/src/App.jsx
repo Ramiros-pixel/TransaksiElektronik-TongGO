@@ -169,8 +169,16 @@ function App() {
           </div>
           <div className="footer-contact">
             <h3>Hubungi Kami</h3>
-            <p>📞 0812-3456-7890</p>
-            <p>📍 Jl. Saung Mangga No. 1</p>
+            <p style={{ marginBottom: '0.5rem' }}>
+              <a href="https://www.instagram.com/saungmangga?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>
+                Instagram @saungmangga
+              </a>
+            </p>
+            <p>
+              <a href="https://maps.app.goo.gl/47rgWM6BBA8WwiFK9" target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>
+                Lokasi Kantin Saung Mangga (Google Maps)
+              </a>
+            </p>
           </div>
         </div>
         <div className="footer-bottom">

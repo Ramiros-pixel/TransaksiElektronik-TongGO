@@ -12,13 +12,11 @@ import jakarta.persistence.EnumType;
 import java.time.LocalDateTime;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
-import lombok.Data;
 import lombok.ToString;
 import lombok.EqualsAndHashCode;
 
 @Entity
 @Table(name = "payments")
-@Data
 public class paymentModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -60,4 +58,101 @@ public class paymentModel {
 
     @Column(name = "updated_at", nullable = true)
     private LocalDateTime updatedAt;
+
+    public Long getIdPayment() {
+        return idPayment;
+    }
+
+    public void setIdPayment(Long idPayment) {
+        this.idPayment = idPayment;
+    }
+
+    public orderModel getOrderId() {
+        return orderId;
+    }
+
+    public void setOrderId(orderModel orderId) {
+        this.orderId = orderId;
+    }
+
+    public String getMidtransId() {
+        return midtransId;
+    }
+
+    public void setMidtransId(String midtransId) {
+        this.midtransId = midtransId;
+    }
+
+    public String getTransactionId() {
+        return transactionId;
+    }
+
+    public void setTransactionId(String transactionId) {
+        this.transactionId = transactionId;
+    }
+
+    public String getPaymentType() {
+        return paymentType;
+    }
+
+    public void setPaymentType(String paymentType) {
+        this.paymentType = paymentType;
+    }
+
+    public String getPaymentMethod() {
+        return paymentMethod;
+    }
+
+    public void setPaymentMethod(String paymentMethod) {
+        this.paymentMethod = paymentMethod;
+    }
+
+    public Double getGrossAmount() {
+        return grossAmount;
+    }
+
+    public void setGrossAmount(Double grossAmount) {
+        this.grossAmount = grossAmount;
+    }
+
+    public String getPaymentStatus() {
+        return paymentStatus;
+    }
+
+    public void setPaymentStatus(String paymentStatus) {
+        this.paymentStatus = paymentStatus;
+    }
+
+    public String getRedirectUrl() {
+        return redirectUrl;
+    }
+
+    public void setRedirectUrl(String redirectUrl) {
+        this.redirectUrl = redirectUrl;
+    }
+
+    public String getSignatureKey() {
+        return signatureKey;
+    }
+
+    public void setSignatureKey(String signatureKey) {
+        this.signatureKey = signatureKey;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+
 }

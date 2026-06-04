@@ -8,13 +8,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.EnumType;
-import lombok.Data;
-import lombok.Data;
 import jakarta.persistence.Id;
 @Entity
 @Table(name = "tables")
-@Data
-
 public class TableModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -26,5 +22,38 @@ public class TableModel {
     private String qrIdentify;
     @Column(name = "is_active", nullable = false)
     private Boolean isActive;
+
+
+    public Long getIdTable() {
+        return idTable;
+    }
+
+    public void setIdTable(Long idTable) {
+        this.idTable = idTable;
+    }
+
+    public Integer getTableNumber() {
+        return tableNumber;
+    }
+
+    public void setTableNumber(Integer tableNumber) {
+        this.tableNumber = tableNumber;
+    }
+
+    public String getQrIdentify() {
+        return qrIdentify;
+    }
+
+    public void setQrIdentify(String qrIdentify) {
+        this.qrIdentify = qrIdentify;
+    }
+
+    public Boolean getIsActive() {
+        return isActive;
+    }
+
+    public void setIsActive(Boolean isActive) {
+        this.isActive = isActive;
+    }
 
 }
