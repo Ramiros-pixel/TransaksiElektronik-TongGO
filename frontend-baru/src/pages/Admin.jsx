@@ -88,7 +88,7 @@ function Admin({ formatRupiah }) {
   };
 
   const handleResetQueue = async () => {
-    if (!window.confirm('Yakin ingin mereset antrian ke angka 1? (Biasanya dilakukan di pagi hari)')) return;
+    if (!window.confirm('Yakin ingin mereset antrian? (Biasanya dilakukan di pagi hari)')) return;
     try {
       const response = await fetch(`http://localhost:9090/api/orders/reset-queue`, {
         method: 'POST',
@@ -96,10 +96,32 @@ function Admin({ formatRupiah }) {
           'Authorization': `Bearer ${localStorage.getItem('tonggo_jwt')}`
         }
       });
-      if (response.ok) alert('Antrian berhasil direset!');
-      else alert('Gagal mereset antrian');
+      if (response.ok) {
+        alert('Antrian berhasil direset!');
+        // Refresh orders setelah reset
+        const token = localStorage.getItem('tonggo_jwt');
+        const res = await fetch('http://localhost:9090/api/orders/list', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (res.ok) {
+          const data = await res.json();
+          setOrders(data.map(o => ({
+            id: o.idOrder,
+            queueNumber: o.queueNumber || o.orderNumber || `A-${o.idOrder}`,
+            tableNumber: o.tableId ? o.tableId.tableNumber : '-',
+            totalPrice: o.totalPrice,
+            status: o.status === 'paid' || o.status === 'PAID' ? 'PAID' : 'UNPAID',
+            isDelivered: o.isDelivered,
+            timestamp: o.createdAt || new Date().toLocaleString(),
+            itemsSummary: 'Lihat detail backend...'
+          })));
+        }
+      } else {
+        alert('Gagal mereset antrian');
+      }
     } catch (err) {
       console.error(err);
+      alert('Error: ' + err.message);
     }
   };
 
