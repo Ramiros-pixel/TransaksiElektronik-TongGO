@@ -1,8 +1,8 @@
 :root {
   --bg-color: #ffffff;
   --text-color: #333333;
-  --primary-color: #fffd37; /* The requested yellow */
-  --primary-dark: #e5e32b;
+  --primary-color: #fdc101; /* Matching foto's yellow */
+  --primary-dark: #e0ab00;
   --text-dark: #1a1a1a;
   --text-light: #777777;
   --bg-light: #f9f9f9;
@@ -17,6 +17,10 @@
 body {
   font-family: 'Poppins', sans-serif;
   background-color: var(--bg-color);
+  background-image: url('/foto/background.png');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
   color: var(--text-color);
   line-height: 1.6;
 }

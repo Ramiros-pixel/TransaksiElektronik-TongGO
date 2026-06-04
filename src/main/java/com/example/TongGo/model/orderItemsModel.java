@@ -7,7 +7,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-import lombok.Data;
 import lombok.ToString;
 import lombok.EqualsAndHashCode;
 import com.fasterxml.jackson.annotation.JsonBackReference;
@@ -15,8 +14,6 @@ import com.fasterxml.jackson.annotation.JsonBackReference;
 
 @Entity
 @Table(name = "order_items")
-@Data
-
 public class orderItemsModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -39,5 +36,46 @@ public class orderItemsModel {
 
     @Column(name = "subtotal", nullable = false)
     private Double subtotal;
+
+
+    public Long getId_item_Order() {
+        return id_item_Order;
+    }
+
+    public void setId_item_Order(Long id_item_Order) {
+        this.id_item_Order = id_item_Order;
+    }
+
+    public orderModel getOrderId() {
+        return orderId;
+    }
+
+    public void setOrderId(orderModel orderId) {
+        this.orderId = orderId;
+    }
+
+    public productsModel getProductId() {
+        return productId;
+    }
+
+    public void setProductId(productsModel productId) {
+        this.productId = productId;
+    }
+
+    public Double getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(Double quantity) {
+        this.quantity = quantity;
+    }
+
+    public Double getSubtotal() {
+        return subtotal;
+    }
+
+    public void setSubtotal(Double subtotal) {
+        this.subtotal = subtotal;
+    }
 
 }
