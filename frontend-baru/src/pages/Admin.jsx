@@ -36,8 +36,9 @@ function Admin({ formatRupiah }) {
             totalPrice: o.totalPrice,
             status: o.status === 'paid' || o.status === 'PAID' ? 'PAID' : 'UNPAID',
             isDelivered: o.isDelivered,
-            timestamp: o.createdAt || new Date().toLocaleString(),
-            itemsSummary: 'Lihat detail backend...' 
+            itemsSummary: o.items && o.items.length > 0 
+              ? o.items.map(item => `${item.quantity}x ${item.productId ? item.productId.name : 'Item'}`).join(', ') 
+              : 'Tidak ada detail item'
           })));
         }
       } catch (err) {

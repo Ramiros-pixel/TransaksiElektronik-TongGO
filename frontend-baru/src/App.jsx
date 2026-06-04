@@ -86,31 +86,34 @@ function App() {
     }
   };
 
+  const isAdminRoute = location.pathname.startsWith('/admin');
+
   return (
     <>
-      <header className="navbar">
-        <div className="logo">
-          <a href="/" onClick={handleHome} className="brand-name">Kantin Saung Mangga</a>
-        </div>
-        
-        <button className="menu-toggle" id="mobile-menu-btn" onClick={toggleMenu}>
-          <span className="bar"></span>
-          <span className="bar"></span>
-          <span className="bar"></span>
-        </button>
+      {!isAdminRoute && (
+        <header className="navbar">
+          <div className="logo">
+            <a href="/" onClick={handleHome} className="brand-name">Kantin Saung Mangga</a>
+          </div>
+          
+          <button className="menu-toggle" id="mobile-menu-btn" onClick={toggleMenu}>
+            <span className="bar"></span>
+            <span className="bar"></span>
+            <span className="bar"></span>
+          </button>
 
-        <nav className="nav-links" id="nav-links">
-          <a href="/" onClick={handleHome} className="nav-link">Home</a>
-          <a href="#about-section" onClick={(e) => handleScrollTo(e, 'about-section')} className="nav-link">About</a>
-          <a href="#services-section" onClick={(e) => handleScrollTo(e, 'services-section')} className="nav-link">Services</a>
-          <Link to="/pesan" className="nav-link" onClick={() => document.getElementById('nav-links')?.classList.remove('active')}>Menu</Link>
-          <Link to="/admin-login" className="nav-link" onClick={() => document.getElementById('nav-links')?.classList.remove('active')}>Admin</Link>
-        </nav>
-        
-        <div className="nav-actions">
-          <Link to="/pesan" className="btn-primary rounded">Pesan Sekarang</Link>
-        </div>
-      </header>
+          <nav className="nav-links" id="nav-links">
+            <a href="/" onClick={handleHome} className="nav-link">Home</a>
+            <a href="#about-section" onClick={(e) => handleScrollTo(e, 'about-section')} className="nav-link">About</a>
+            <a href="#services-section" onClick={(e) => handleScrollTo(e, 'services-section')} className="nav-link">Services</a>
+            <Link to="/pesan" className="nav-link" onClick={() => document.getElementById('nav-links')?.classList.remove('active')}>Menu</Link>
+          </nav>
+          
+          <div className="nav-actions">
+            <Link to="/pesan" className="btn-primary rounded">Pesan Sekarang</Link>
+          </div>
+        </header>
+      )}
       
       <main id="app-container">
         <Routes>
@@ -161,30 +164,32 @@ function App() {
         </div>
       )}
 
-      <footer className="footer">
-        <div className="footer-content">
-          <div className="footer-brand">
-            <h2 className="brand-name">Kantin Saung Mangga</h2>
-            <p>Hidangan sehat dan lezat siap dihidangkan segar setiap hari.</p>
+      {!isAdminRoute && (
+        <footer className="footer">
+          <div className="footer-content">
+            <div className="footer-brand">
+              <h2 className="brand-name">Kantin Saung Mangga</h2>
+              <p>Hidangan sehat dan lezat siap dihidangkan segar setiap hari.</p>
+            </div>
+            <div className="footer-contact">
+              <h3>Hubungi Kami</h3>
+              <p style={{ marginBottom: '0.5rem' }}>
+                <a href="https://www.instagram.com/saungmangga?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>
+                  Instagram @saungmangga
+                </a>
+              </p>
+              <p>
+                <a href="https://maps.app.goo.gl/47rgWM6BBA8WwiFK9" target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>
+                  Lokasi Kantin Saung Mangga (Google Maps)
+                </a>
+              </p>
+            </div>
           </div>
-          <div className="footer-contact">
-            <h3>Hubungi Kami</h3>
-            <p style={{ marginBottom: '0.5rem' }}>
-              <a href="https://www.instagram.com/saungmangga?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>
-                Instagram @saungmangga
-              </a>
-            </p>
-            <p>
-              <a href="https://maps.app.goo.gl/47rgWM6BBA8WwiFK9" target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>
-                Lokasi Kantin Saung Mangga (Google Maps)
-              </a>
-            </p>
+          <div className="footer-bottom">
+            <p>&copy; 2026 Kantin Saung Mangga. All rights reserved.</p>
           </div>
-        </div>
-        <div className="footer-bottom">
-          <p>&copy; 2026 Kantin Saung Mangga. All rights reserved.</p>
-        </div>
-      </footer>
+        </footer>
+      )}
     </>
   )
 }
