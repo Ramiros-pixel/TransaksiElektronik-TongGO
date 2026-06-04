@@ -6,6 +6,7 @@ function Detail({ cart, updateQty, clearCart, tableNumber, setTableNumber, forma
   const navigate = useNavigate();
   const [isProcessing, setIsProcessing] = useState(false);
   const [scanning, setScanning] = useState(false);
+  const [errorPopup, setErrorPopup] = useState('');
 
   const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
 
@@ -71,22 +72,29 @@ function Detail({ cart, updateQty, clearCart, tableNumber, setTableNumber, forma
   }, [scanning, setTableNumber]);
 
   const handleCheckout = async () => {
-    setIsProcessing(true);
-    let tId = parseInt(tableNumber);
-    if (isNaN(tId)) tId = 1;
+    const tId = parseInt(tableNumber);
+    if (!tableNumber || tableNumber === 'Pesan Mandiri' || isNaN(tId)) {
+      setErrorPopup('Silakan masukkan nomor meja terlebih dahulu.');
+      return;
+    }
 
+    setIsProcessing(true);
     try {
       // 1. Create Order
       const initResp = await fetch(`http://localhost:9090/api/orders/init?tableId=${tId}`, {
         method: 'POST'
       });
-      
-      if (!initResp.ok) throw new Error('Meja tidak valid atau belum terdaftar di database Admin. Silakan hubungi Kasir.');
-      
+
+      if (!initResp.ok) {
+        setErrorPopup(`Meja nomor ${tId} tidak ditemukan. Silakan periksa kembali nomor meja Anda.`);
+        setIsProcessing(false);
+        return;
+      }
+
       const orderData = await initResp.json();
       const orderId = orderData.idOrder;
       const orderNum = orderData.queueNumber || orderData.orderNumber || `A-${orderId}`;
-      
+
       // 2. Add Items
       for (const item of cart) {
         await fetch(`http://localhost:9090/api/keranjang/tambah`, {
@@ -99,29 +107,20 @@ function Detail({ cart, updateQty, clearCart, tableNumber, setTableNumber, forma
           })
         });
       }
-      
+
       setLastOrder({
         queueNumber: orderNum,
         tableNumber: tableNumber,
         items: [...cart],
         totalPrice: totalPrice
       });
-      
+
       clearCart();
       navigate('/receipt');
 
     } catch (err) {
       console.error(err);
-      alert("Error menghubungi backend: " + err.message + "\n\nMenggunakan Mode Offline Sementara.");
-      
-      setLastOrder({
-        queueNumber: `A-999 (Offline)`,
-        tableNumber: tableNumber,
-        items: [...cart],
-        totalPrice: totalPrice
-      });
-      clearCart();
-      navigate('/receipt');
+      setErrorPopup('Gagal menghubungi server. Periksa koneksi dan coba lagi.');
     } finally {
       setIsProcessing(false);
     }
@@ -141,6 +140,24 @@ function Detail({ cart, updateQty, clearCart, tableNumber, setTableNumber, forma
     <div className="page-container">
       <h2 className="section-subtitle">Your Order</h2>
       <h2 className="section-title" style={{marginBottom:'1rem'}}>Pesanan Anda</h2>
+
+      {/* Error Popup */}
+      {errorPopup && (
+        <div style={{position:'fixed', top:0, left:0, right:0, bottom:0, background:'rgba(0,0,0,0.6)', display:'flex', alignItems:'center', justifyContent:'center', zIndex:3000}}>
+          <div style={{background:'#fff', borderRadius:'16px', padding:'2rem', maxWidth:'360px', width:'90%', textAlign:'center', boxShadow:'0 10px 30px rgba(0,0,0,0.3)'}}>
+            <div style={{fontSize:'3rem', marginBottom:'1rem'}}>⚠️</div>
+            <h3 style={{marginBottom:'0.75rem', color:'#c62828'}}>Meja Tidak Valid</h3>
+            <p style={{color:'#555', marginBottom:'1.5rem', lineHeight:'1.6'}}>{errorPopup}</p>
+            <button
+              className="btn-primary rounded"
+              onClick={() => setErrorPopup('')}
+              style={{padding:'0.8rem 2rem', fontSize:'1rem', width:'100%'}}
+            >
+              Coba Lagi
+            </button>
+          </div>
+        </div>
+      )}
       
       <div className="order-list">
         {cart.map(item => (
