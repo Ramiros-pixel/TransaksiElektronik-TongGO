@@ -101,8 +101,8 @@ public class OrderController {
 
     @PostMapping("/reset-queue")
     public ResponseEntity<?> resetQueue() {
-        OrderService.resetQueue();
-        return ResponseEntity.ok("Antrian berhasil direset ke 0");
+        orderService.resetQueue();
+        return ResponseEntity.ok("Antrian berhasil direset. Daftar antrian kosong.");
     }
 
     @Autowired

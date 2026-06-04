@@ -23,9 +23,11 @@ import java.util.concurrent.atomic.AtomicInteger;
 @Service
 public class OrderService {
 
-    private static AtomicInteger currentQueueNumber = new AtomicInteger(0);
+    private static final AtomicInteger currentQueueNumber = new AtomicInteger(0);
 
-    public static void resetQueue() {
+    @Transactional
+    public void resetQueue() {
+        orderRepository.deleteAll();
         currentQueueNumber.set(0);
     }
 
