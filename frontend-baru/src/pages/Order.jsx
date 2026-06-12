@@ -11,7 +11,6 @@ function Order({ addToCart, formatRupiah }) {
         if (response.ok) {
           const data = await response.json();
           setMenuItems(data.map(item => {
-            // Parse description to extract stock status if exists
             let desc = item.description || '';
             let stockStatus = 'READY';
             if (desc.includes('||')) {

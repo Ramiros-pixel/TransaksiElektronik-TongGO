@@ -71,7 +71,6 @@ function App() {
     return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(number);
   };
 
-  // Close mobile menu on route change
   useEffect(() => {
     const navLinks = document.getElementById('nav-links');
     if (navLinks && navLinks.classList.contains('active')) {
